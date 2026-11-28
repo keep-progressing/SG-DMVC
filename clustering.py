@@ -3,7 +3,7 @@ import os
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OMP_WARNINGS"] = "0"
 os.environ["THREADPOOLCTL_DISABLE"] = "1"
-os.environ["SCIKIT_LEARN_DATA"] = os.getcwd() # 增强对 sklearn 环境变量的隔离
+os.environ["SCIKIT_LEARN_DATA"] = os.getcwd() 
 
 import argparse
 import csv
@@ -62,7 +62,6 @@ def evaluate_model(model, nc, view_num, test_loader, device):
             z_c, z_nc_list, hidden, recs, _ = model(x)
             z_c_norm = F.normalize(z_c, p=2, dim=-1).cpu().numpy()
 
-            # 【已修复】加入防崩溃重试机制，免疫 Windows 下 threadpoolctl 的模块扫描异常
             max_retries = 3
             y_pred = None
             for attempt in range(max_retries):
@@ -141,7 +140,7 @@ if __name__ == '__main__':
     parser.add_argument('--feature_dim', default=128, type=int, help='Feature dimensions')
     parser.add_argument('--lambda_dis', default=0.05, type=float, help='Lambda for disentangle loss')
     parser.add_argument('--lambda_topo', default=0.01, type=float, help='Lambda for Topological contrast loss')
-    parser.add_argument('--pos_num', default=21, type=int, help='Positive sample number')
+    parser.add_argument('--pos_num', default=20, type=int, help='Positive sample number')
     parser.add_argument('--do_contrast', default=True, type=bool, help='Whether to use contrastive loss')
 
     args = parser.parse_args()
